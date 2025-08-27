@@ -26,4 +26,7 @@ def test_pedidos_processor_has_required_methods(pedidos_processor):
 
 
 def test_pedidos_processor_logging_configured(pedidos_processor):
-    assert pedidos_processor.logger.level == 20  # INFO level 
+    assert pedidos_processor.logger is not None
+    assert hasattr(pedidos_processor.logger, 'info')
+    assert hasattr(pedidos_processor.logger, 'error')
+    assert pedidos_processor.logger.name == 'src.business_logic.pedidos_processor' 

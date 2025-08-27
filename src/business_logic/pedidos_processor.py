@@ -69,11 +69,11 @@ class PedidosProcessor:
             return pedidos_df \
                 .join(pagamentos_df, pedidos_df.ID_PEDIDO == pagamentos_df.id_pedido, "inner") \
                 .select(
-                    col("ID_PEDIDO").alias("id_pedido"),
-                    col("UF"),
-                    col("forma_pagamento"),
-                    col("VALOR_TOTAL").alias("valor_total"),
-                    col("DATA_CRIACAO").alias("data_pedido")
+                    pedidos_df.ID_PEDIDO.alias("id_pedido"),
+                    pedidos_df.UF,
+                    pagamentos_df.forma_pagamento,
+                    pedidos_df.VALOR_TOTAL.alias("valor_total"),
+                    pedidos_df.DATA_CRIACAO.alias("data_pedido")
                 ) \
                 .orderBy("UF", "forma_pagamento", "data_pedido")
                 
